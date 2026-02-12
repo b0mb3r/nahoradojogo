@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 142 64% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 48 95% 55%;
+    --secondary-foreground: 220 20% 8%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 142 64% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 142 64% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 142 64% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 18%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 220 15% 20%;
+    --sidebar-ring: 142 64% 45%;
+
+    /* Custom tokens */
+    --sport-green: 142 64% 45%;
+    --sport-yellow: 48 95% 55%;
+    --sport-dark: 220 20% 8%;
+    --sport-card: 220 18% 12%;
+    --sport-card-hover: 220 18% 16%;
+    --gradient-hero: linear-gradient(135deg, hsl(142 64% 45% / 0.15), hsl(48 95% 55% / 0.1));
+    --gradient-cta: linear-gradient(135deg, hsl(142 64% 45%), hsl(142 64% 35%));
+    --gradient-yellow: linear-gradient(135deg, hsl(48 95% 55%), hsl(40 95% 45%));
+    --shadow-card: 0 4px 24px -4px hsl(0 0% 0% / 0.4);
+    --shadow-glow: 0 0 30px -5px hsl(142 64% 45% / 0.3);
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 0 0% 95%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .text-gradient-green {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(142 64% 45%), hsl(142 64% 60%));
+  }
+
+  .text-gradient-yellow {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(48 95% 55%), hsl(40 95% 65%));
+  }
+
+  .bg-field-pattern {
+    background-image: repeating-linear-gradient(
+      90deg,
+      hsl(142 64% 45% / 0.03) 0px,
+      hsl(142 64% 45% / 0.03) 2px,
+      transparent 2px,
+      transparent 40px
+    );
+  }
+
+  .sport-glow {
+    box-shadow: 0 0 30px -5px hsl(142 64% 45% / 0.3);
+  }
+
+  .card-hover {
+    @apply transition-all duration-300;
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 32px -8px hsl(142 64% 45% / 0.2);
+  }
+}
